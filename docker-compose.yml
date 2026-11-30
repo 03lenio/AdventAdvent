@@ -1,0 +1,25 @@
+services:
+  # nginx: liefert das Frontend aus und leitet /api an das Backend weiter.
+  frontend:
+    build: ./frontend
+    # Nur lokal erreichbar; auf dem Server steht Caddy (HTTPS) davor.
+    ports:
+      - "127.0.0.1:${ADVENT_PORT:-8000}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Flask-API – nur im internen Docker-Netz erreichbar, nicht von außen.
+  backend:
+    build: .
+    environment:
+      ADVENT_ADMIN_USER: ${ADVENT_ADMIN_USER:-admin}
+      ADVENT_ADMIN_PASSWORD: ${ADVENT_ADMIN_PASSWORD:-advent2026}
+      ADVENT_UNLOCK_ALL: ${ADVENT_UNLOCK_ALL:-0}
+      ADVENT_TZ: ${ADVENT_TZ:-Europe/Berlin}
+    volumes:
+      - advent-data:/data
+    restart: unless-stopped
+
+volumes:
+  advent-data:

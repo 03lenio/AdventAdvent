@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Winterhimmel, Karten & Schrift */
+  --color-paper: #e4ecf3;
+  --color-card: #f7f5f0;
+  --color-ink: #26302a;
+  --color-muted: #434b48;
+  --color-cream: #f6f0e6;
+
+  /* Kugeln am Baum */
+  --color-sage: #7b876f;
+  --color-berry: #b2372b;
+  --color-berry-dark: #922b21;
+  --color-pine: #1f2b23;
+  --color-coral: #c2705b;
+
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-pop: pop 0.25s ease-out;
+  --animate-beckon: beckon 2.4s ease-in-out infinite;
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.92) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Ring um Türchen, die schon aufgehen dürfen */
+  @keyframes beckon {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.06); }
+  }
+}
+
+@layer base {
+  body {
+    /* Himmel und Schnee zeichnet lib/Snow.svelte */
+    @apply min-h-screen bg-paper text-ink antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-berry px-5 py-2 font-semibold text-cream transition-colors hover:bg-berry-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-muted hover:bg-ink/5 hover:text-ink;
+  }
+  .field {
+    @apply w-full rounded-lg border border-ink/15 bg-white/70 px-3 py-2 text-ink placeholder:text-muted/60 focus:border-transparent focus:outline-2 focus:outline-berry;
+  }
+  .label {
+    @apply grid gap-1 text-sm text-muted;
+  }
+}

@@ -1,0 +1,11 @@
+data/
+*.db
+.env
+__pycache__/
+*.pyc
+.venv/
+.git/
+.vscode/
+frontend/node_modules/
+frontend/dist/
+frontend/

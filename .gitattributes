@@ -1,0 +1,4 @@
+# Immer LF – die Dateien landen in Linux-Containern
+* text=auto eol=lf
+*.woff2 binary
+*.woff binary
