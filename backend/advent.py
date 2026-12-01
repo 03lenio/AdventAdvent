@@ -7,7 +7,7 @@ from flask import current_app
 
 DAYS = range(1, 25)
 
-# Bonus-Belohnungen hinter klickbaren Dingen im Hintergrund, jederzeit offen
+# Bonus-Belohnungen hinter klickbaren Dingen im Hintergrund, ein neuer pro Tag (routes/public.py)
 BONUS_KEYS = ("cabin", "gifts", "santa")  # Hüttentür, Geschenke, Weihnachtsmann
 
 

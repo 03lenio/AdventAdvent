@@ -4,6 +4,7 @@
   import { api } from '../lib/api.js'
   import Door from '../lib/Door.svelte'
   import LoginForm from '../lib/LoginForm.svelte'
+  import { possessive, visitor } from '../lib/name.svelte.js'
   import { loadOpened, saveOpened } from '../lib/opened.js'
   import RewardModal from '../lib/RewardModal.svelte'
   import Toast from '../lib/Toast.svelte'
@@ -126,7 +127,9 @@
 
   <header class="mt-4 mb-6 text-center">
     <h1 class="font-display text-4xl sm:text-5xl">
-      Adventskalender{#if year}&nbsp;<span class="text-berry">{year}</span>{/if}
+      {#if visitor.name}{`${possessive(visitor.name)} `}{/if}Adventskalender{#if year}&nbsp;<span
+          class="text-berry">{year}</span
+        >{/if}
     </h1>
     <p class="mt-2 text-muted">
       {#if status === 'ready' && unlockedCount > 0}

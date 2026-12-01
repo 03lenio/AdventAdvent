@@ -6,14 +6,14 @@
   import { backOut } from 'svelte/easing'
   import { scale } from 'svelte/transition'
   import { onBackground, reducedMotion, within } from './background.js'
-  import { loadName, MAX_NAME, saveName } from './name.js'
+  import { MAX_NAME, setName, visitor } from './name.svelte.js'
 
   /** @type {{ snowman?: HTMLElement }} */
   let { snowman } = $props()
 
   /** @type {'greet' | 'ask' | null} */
   let mode = $state(null)
-  let name = $state(loadName())
+  const name = $derived(visitor.name)
   let draft = $state('')
   let position = $state({ left: 0, bottom: 0 })
   /** @type {HTMLElement | undefined} */
@@ -69,9 +69,8 @@
   /** @param {SubmitEvent} e */
   function submit(e) {
     e.preventDefault()
-    name = draft.trim().slice(0, MAX_NAME)
-    saveName(name)
-    show(name ? 'greet' : null)
+    setName(draft)
+    show(visitor.name ? 'greet' : null)
   }
 
   /** Eingabefeld beim Öffnen fokussieren */

@@ -23,6 +23,14 @@ CREATE TABLE IF NOT EXISTS bonuses (
     content TEXT NOT NULL DEFAULT '',
     link    TEXT NOT NULL DEFAULT ''
 );
+
+-- Welcher Bonus wann geöffnet wurde. UNIQUE(opened_on) → höchstens ein neuer Bonus pro Tag.
+CREATE TABLE IF NOT EXISTS bonus_opens (
+    year      INTEGER NOT NULL,
+    key       TEXT NOT NULL,
+    opened_on TEXT NOT NULL UNIQUE,
+    PRIMARY KEY (year, key)
+);
 """
 
 

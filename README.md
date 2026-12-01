@@ -94,7 +94,7 @@ Dann http://localhost:5173 öffnen. Die DB liegt lokal unter `data/advent.db`.
 |---------|-----------------------|------------------------------------------|
 | GET     | `/api/calendar`       | Jahr + Türchen (Reihenfolge, offen/zu)   |
 | GET     | `/api/door/<tag>`     | Inhalt eines Türchens (403, wenn zu)     |
-| GET     | `/api/bonus/<key>`    | Bonus im Hintergrund: `cabin` (Hüttentür), `gifts` (Geschenke), `santa` (Weihnachtsmann); immer offen |
+| GET     | `/api/bonus/<key>`    | Bonus im Hintergrund: `cabin` (Hüttentür), `gifts` (Geschenke), `santa` (Weihnachtsmann); ein neuer pro Tag (sonst 403 `daily_limit`), geöffnete bleiben offen, Admins ausgenommen |
 | GET     | `/api/session`        | Ist man als Admin eingeloggt?            |
 | POST    | `/api/login`          | `{username, password}` als JSON          |
 | POST    | `/api/logout`         | Ausloggen                                |

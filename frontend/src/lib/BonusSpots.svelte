@@ -1,12 +1,15 @@
 <script>
   /**
    * Bonus-Belohnungen im Hintergrund: Klick auf Hüttentür, Geschenke oder den fliegenden Weihnachtsmann
-   * spielt eine kleine Animation und zeigt dann den Bonus (jederzeit offen, Inhalt im Admin pflegbar).
+   * spielt eine kleine Animation und zeigt dann den Bonus (Inhalt im Admin pflegbar).
+   * Pro Tag lässt sich ein neuer Bonus öffnen, schon geöffnete jederzeit wieder (prüft das Backend).
    */
   import { api } from './api.js'
   import { onBackground, reducedMotion, within } from './background.js'
   import { BONUS_SPOTS } from './bonus.js'
   import RewardModal from './RewardModal.svelte'
+  import Toast from './Toast.svelte'
+  import { createToast } from './toast.svelte.js'
 
   /**
    * @type {{ door?: SVGGElement, gifts?: HTMLElement, sleigh?: HTMLElement, doorOpen?: boolean }}
@@ -21,6 +24,7 @@
   let effects = $state([])
   let busy = false
   let nextId = 0
+  const toast = createToast(3500)
 
   const CONFETTI_COLORS = ['#d9372b', '#f2b631', '#2f9e5f', '#3b82d6', '#fff', '#c2705b']
   const wait = (/** @type {number} */ ms) => new Promise((resolve) => setTimeout(resolve, ms))
@@ -88,15 +92,23 @@
     if (!key || !onBackground(e)) return
 
     busy = true
+    // Erst fragen, dann animieren – sonst gäbe es Konfetti für einen gesperrten Bonus.
+    let data
+    try {
+      data = await api(`/bonus/${key}`)
+    } catch (/** @type {any} */ err) {
+      busy = false
+      if (err?.data?.error === 'daily_limit') {
+        toast.show('Für heute hast du deinen Bonus schon gefunden – morgen wartet der nächste!')
+      } else {
+        toast.show('Da klemmt was. Versuch es gleich nochmal.', 'error')
+      }
+      return
+    }
     const delay = reducedMotion() ? 0 : PLAY[key]()
     if (reducedMotion() && key === 'cabin') doorOpen = true
-    try {
-      const [data] = await Promise.all([api(`/bonus/${key}`), wait(delay)])
-      reward = { ...data, label: BONUS_SPOTS[key].label }
-    } catch {
-      busy = false
-      doorOpen = false
-    }
+    await wait(delay)
+    reward = { ...data, label: BONUS_SPOTS[key].label }
   }
 
   function onclose() {
@@ -139,6 +151,7 @@
 </div>
 
 <RewardModal {reward} {onclose} />
+<Toast {toast} />
 
 <style>
   .confetti {

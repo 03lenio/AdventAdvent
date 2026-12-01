@@ -2,6 +2,7 @@
 
 import sqlite3
 from collections.abc import Iterable
+from datetime import date
 
 from .connection import get_db
 
@@ -49,6 +50,28 @@ def get_bonus(key: str) -> dict | None:
         .fetchone()
     )
     return _to_dict(row) if row else None
+
+
+def open_bonus(year: int, key: str, day: date) -> bool:
+    """Bonus als geöffnet merken. False, wenn an ``day`` schon ein anderer Bonus geöffnet wurde.
+
+    Ein bereits geöffneter Bonus bleibt offen (True). Die UNIQUE-Spalte ``opened_on``
+    sorgt auch bei gleichzeitigen Anfragen für höchstens einen neuen Bonus pro Tag.
+    """
+    db = get_db()
+    try:
+        with db:
+            db.execute(
+                "INSERT INTO bonus_opens (year, key, opened_on) VALUES (?, ?, ?)",
+                (year, key, day.isoformat()),
+            )
+        return True
+    except sqlite3.IntegrityError:
+        # Entweder ist genau dieser Bonus schon offen (ok) oder heute war ein anderer dran.
+        row = db.execute(
+            "SELECT 1 FROM bonus_opens WHERE year = ? AND key = ?", (year, key)
+        ).fetchone()
+        return row is not None
 
 
 def list_bonuses() -> dict[str, dict]:
